@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Tejasspk AI Software</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-container">
+        <div class="bg-animation"></div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card" style="max-width: 500px;">
+            <div class="header-logo">
+                <h1>Tejasspk AI Software</h1>
+                <p class="welcome-text">Employee Registration Portal</p>
+            </div>
+
+            <form id="signupForm">
+                <div class="photo-upload">
+                    <div class="preview-container" id="photoPreview">
+                        <span style="color: var(--text-dim); font-size: 0.7rem;">Preview</span>
+                    </div>
+                    <label for="profilePhoto" class="btn btn-secondary" style="margin-bottom: 0; padding: 0.5rem 1rem;">Upload Photo</label>
+                    <input type="file" id="profilePhoto" accept="image/*" style="display: none;">
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="employeeId">Employee ID (Generated)</label>
+                    <input type="text" id="employeeId" readonly style="background: rgba(255,255,255,0.05); cursor: not-allowed;">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Work Email</label>
+                    <input type="email" id="regEmail" placeholder="john.doe@tejasspk.ai" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+1 (555) 000-0000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" required>
+                        <option value="" disabled selected>Select Department</option>
+                        <option value="ai-ml">AI / Machine Learning</option>
+                        <option value="web-development">Web Development</option>
+                        <option value="ai-research">AI Research</option>
+                        <option value="engineering">Software Engineering</option>
+                        <option value="data-science">Data Science</option>
+                        <option value="product">Product Management</option>
+                        <option value="design">UI/UX Design</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="••••••••" required>
+                    <div class="strength-meter">
+                        <div id="strengthBar" class="strength-bar"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="••••••••" required>
+                    <p id="matchError" class="error-msg">Passwords do not match.</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Create Account</button>
+                
+                <p id="successMsg" class="success-msg" style="text-align: center; margin-bottom: 1rem;">Registration successful! Redirecting...</p>
+
+                <div class="switch-page">
+                    <p>Already have an account? <a href="index.html">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>©️ 2026 Tejasspk AI Software. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

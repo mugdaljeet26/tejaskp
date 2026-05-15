@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Requests | Tejasspk AI Software</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-container"><div class="bg-animation"></div></div>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:white"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/></svg></div>
+                <h2>Tejasspk AI</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M3,13H11V3H3V13M3,21H11V15H3V21M13,21H21V11H13V21M13,3V9H21V3H13Z"/></svg><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="calendar.html" class="nav-link"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M14,14H7V16H14M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M17,10H7V12H17V10Z"/></svg><span>Attendance</span></a></li>
+                <li class="nav-item"><a href="checkin.html" class="nav-link"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z"/></svg><span>Check-In / Check-Out</span></a></li>
+                <li class="nav-item"><a href="leave.html" class="nav-link active"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M19,3H14.82C14.4,1.84 13.3,1 12,1C10.7,1 9.6,1.84 9.18,3H5C3.9,3 3,3.9 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3M12,3A1,1 0 0,1 13,4A1,1 0 0,1 12,5A1,1 0 0,1 11,4A1,1 0 0,1 12,3M19,19H5V5H7V7H17V5H19V19M16.5,12L15.1,10.6L12,13.7L10.4,12.1L9,13.5L12,16.5L16.5,12Z"/></svg><span>Leave Requests</span></a></li>
+                <li class="nav-item"><a href="admin.html" class="nav-link" id="adminLink"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,11.99H19C18.47,16.11 15.72,19.78 12,20.93V12H5V6.3L12,3.19V11.99Z"/></svg><span>Admin Panel</span></a></li>
+            </ul>
+            <a href="#" class="nav-link logout" id="logoutBtnSidebar"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M17,17.25V14H10V10H17V6.75L22.25,12L17,17.25M13,2A2,2 0 0,1 15,4V8H13V4H4V20H13V16H15V20A2,2 0 0,1 13,22H4A2,2 0 0,1 2,20V4A2,2 0 0,1 4,2H13Z"/></svg><span>Logout</span></a>
+        </aside>
+
+        <main class="main-content">
+            <nav class="navbar">
+                <div><h2 style="font-size:1.3rem;font-weight:700">Leave Management</h2><p style="font-size:0.8rem;color:var(--text-dim)">Request & Track Time Off</p></div>
+                <div class="nav-right">
+                    <div class="date-time"><div class="current-time" id="currentTime">--:--</div><div class="current-date" id="currentDate">---</div></div>
+                    <div class="profile-sm" id="topProfilePhoto"><svg viewBox="0 0 24 24" fill="var(--text-dim)" style="width:100%;height:100%"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg></div>
+                </div>
+            </nav>
+
+            <div class="charts-grid" style="grid-template-columns: 1fr 1.5fr;">
+                <!-- Leave Request Form -->
+                <div class="chart-card">
+                    <h3 style="margin-bottom:1.5rem;color:var(--accent-blue)">Apply for Leave</h3>
+                    <form id="leaveForm">
+                        <div class="form-group">
+                            <label>Leave Type</label>
+                            <select id="leaveType" required>
+                                <option value="Sick Leave">Sick Leave</option>
+                                <option value="Casual Leave">Casual Leave</option>
+                                <option value="Annual Leave">Annual Leave</option>
+                                <option value="Maternity Leave">Maternity Leave</option>
+                                <option value="Emergency Leave">Emergency Leave</option>
+                            </select>
+                        </div>
+                        <div style="display:flex;gap:1rem">
+                            <div class="form-group" style="flex:1"><label>From</label><input type="date" id="fromDate" required></div>
+                            <div class="form-group" style="flex:1"><label>To</label><input type="date" id="toDate" required></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Reason</label>
+                            <textarea id="leaveReason" rows="4" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:12px;padding:1rem;color:white;outline:none;resize:none;font-family:inherit" placeholder="Explain your reason..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Request</button>
+                    </form>
+                    <div id="leaveSuccess" class="success-msg" style="text-align:center;margin-top:1rem">Request submitted to admin!</div>
+                </div>
+
+                <!-- Leave History -->
+                <div class="chart-card">
+                    <h3 style="margin-bottom:1.5rem">My Leave History</h3>
+                    <div class="table-wrapper">
+                        <table class="attendance-table">
+                            <thead><tr><th>Type</th><th>Dates</th><th>Reason</th><th>Status</th></tr></thead>
+                            <tbody id="leaveHistoryBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const session = JSON.parse(localStorage.getItem('session') || sessionStorage.getItem('session') || 'null');
+        if (!session) { window.location.href = 'index.html'; return; }
+        if (session.photo) document.getElementById('topProfilePhoto').innerHTML = `<img src="${session.photo}" alt="">`;
+
+        // Admin Link Visibility
+        const adminLink = document.getElementById('adminLink');
+        if (adminLink && session.role !== 'admin') { adminLink.parentElement.style.display = 'none'; }
+
+        // Clock
+        const tick = () => { const n=new Date(); document.getElementById('currentTime').textContent=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); document.getElementById('currentDate').textContent=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); };
+        setInterval(tick,1000); tick();
+
+        // Load History
+        const renderHistory = () => {
+            const allLeaves = JSON.parse(localStorage.getItem('all_leave_requests') || '[]');
+            const myLeaves = allLeaves.filter(l => l.empId === session.empId).reverse();
+            const tbody = document.getElementById('leaveHistoryBody');
+            if (myLeaves.length === 0) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--text-dim)">No requests yet.</td></tr>'; return; }
+            tbody.innerHTML = '';
+            myLeaves.forEach(l => {
+                const statusClass = l.status === 'Approved' ? 'status-present' : l.status === 'Rejected' ? 'status-half' : 'status-late';
+                tbody.innerHTML += `<tr>
+                    <td><strong>${l.type}</strong></td>
+                    <td style="font-size:0.85rem">${l.from} to ${l.to}</td>
+                    <td style="font-size:0.85rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.reason}</td>
+                    <td><span class="status-badge ${statusClass}">${l.status}</span></td>
+                </tr>`;
+            });
+        };
+
+        // Form Submit
+        document.getElementById('leaveForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newLeave = {
+                id: 'LV-' + Date.now(),
+                empId: session.empId,
+                name: session.name,
+                dept: session.dept || 'Engineering',
+                type: document.getElementById('leaveType').value,
+                from: document.getElementById('fromDate').value,
+                to: document.getElementById('toDate').value,
+                reason: document.getElementById('leaveReason').value,
+                status: 'Pending',
+                appliedAt: new Date().toISOString()
+            };
+            const allLeaves = JSON.parse(localStorage.getItem('all_leave_requests') || '[]');
+            allLeaves.push(newLeave);
+            localStorage.setItem('all_leave_requests', JSON.stringify(allLeaves));
+            
+            document.getElementById('leaveSuccess').style.display = 'block';
+            document.getElementById('leaveForm').reset();
+            setTimeout(() => document.getElementById('leaveSuccess').style.display = 'none', 3000);
+            renderHistory();
+        });
+
+        // Logout
+        document.getElementById('logoutBtnSidebar').addEventListener('click', e => { e.preventDefault(); localStorage.removeItem('session'); sessionStorage.removeItem('session'); window.location.href = 'index.html'; });
+
+        renderHistory();
+    });
+    </script>
+</body>
+</html>

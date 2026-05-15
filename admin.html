@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Tejasspk AI Software</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="bg-container"><div class="bg-animation"></div></div>
+<div class="dashboard-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:white"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/></svg></div>
+            <h2>Tejasspk AI</h2>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M3,13H11V3H3V13M3,21H11V15H3V21M13,21H21V11H13V21M13,3V9H21V3H13Z"/></svg><span>Dashboard</span></a></li>
+            <li class="nav-item"><a href="calendar.html" class="nav-link"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M14,14H7V16H14M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M17,10H7V12H17V10Z"/></svg><span>Attendance</span></a></li>
+            <li class="nav-item"><a href="checkin.html" class="nav-link"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z"/></svg><span>Check-In/Out</span></a></li>
+            <li class="nav-item"><a href="admin.html" class="nav-link active"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,11.99H19C18.47,16.11 15.72,19.78 12,20.93V12H5V6.3L12,3.19V11.99Z"/></svg><span>Admin Panel</span></a></li>
+        </ul>
+        <a href="#" class="nav-link logout" id="logoutBtn"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M17,17.25V14H10V10H17V6.75L22.25,12L17,17.25M13,2A2,2 0 0,1 15,4V8H13V4H4V20H13V16H15V20A2,2 0 0,1 13,22H4A2,2 0 0,1 2,20V4A2,2 0 0,1 4,2H13Z"/></svg><span>Logout</span></a>
+    </aside>
+
+    <main class="main-content">
+        <nav class="navbar">
+            <div><h2 style="font-size:1.3rem;font-weight:700">🛡️ Admin Panel</h2><p style="font-size:0.8rem;color:var(--text-dim)">Employee & System Management</p></div>
+            <div class="nav-right">
+                <div class="date-time"><div class="current-time" id="currentTime">--:--</div><div class="current-date" id="currentDate">---</div></div>
+                <div class="profile-sm" id="topProfilePhoto"><svg viewBox="0 0 24 24" fill="var(--text-dim)" style="width:100%;height:100%"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg></div>
+            </div>
+        </nav>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="employees">👥 Employees</button>
+            <button class="admin-tab" data-tab="attendance">📅 Attendance</button>
+            <button class="admin-tab" data-tab="analytics">📊 Analytics</button>
+            <button class="admin-tab" data-tab="leaves">📋 Leaves</button>
+            <button class="admin-tab" data-tab="notifications">🔔 Notifications</button>
+        </div>
+
+        <!-- TAB: Employees -->
+        <div class="admin-panel" id="tab-employees">
+            <div class="history-header" style="margin-bottom:1.5rem">
+                <h3>Employee Management</h3>
+                <button class="btn btn-primary" id="addEmpBtn" style="width:auto;padding:0.6rem 1.5rem;font-size:0.9rem">+ Add Employee</button>
+            </div>
+            <div class="table-wrapper">
+                <table class="attendance-table" id="empTable">
+                    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Attendance</th><th>Actions</th></tr></thead>
+                    <tbody id="empBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB: Attendance -->
+        <div class="admin-panel" id="tab-attendance" style="display:none">
+            <div class="history-header" style="margin-bottom:1.5rem">
+                <div>
+                    <h3>Attendance Management</h3>
+                    <p style="font-size:0.85rem;color:var(--text-dim);margin-top:0.2rem" id="selectedEmpLabel">Select an employee to manage attendance</p>
+                </div>
+                <div style="display:flex;gap:1rem">
+                    <select id="empSelector" class="cal-filter-input" style="width:200px;background:rgba(255,255,255,0.05)">
+                        <option value="">Select Employee...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="attendance-table">
+                    <thead><tr><th>Date</th><th>In Time</th><th>Out Time</th><th>Total Hours</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="adminAttendanceBody">
+                        <tr><td colspan="6" style="text-align:center;padding:3rem;color:var(--text-dim)">Please select an employee to view their records.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB: Analytics -->
+        <div class="admin-panel" id="tab-analytics" style="display:none">
+            <div class="metrics-grid">
+                <div class="metric-card"><div class="metric-header"><div class="metric-icon"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:currentColor"><path d="M16,11C17.66,11 18.99,9.66 18.99,8C18.99,6.34 17.66,5 16,5C14.34,5 13,6.34 13,8C13,9.66 14.34,11 16,11M8,11C9.66,11 10.99,9.66 10.99,8C10.99,6.34 9.66,5 8,5C6.34,5 5,6.34 5,8C5,9.66 6.34,11 8,11M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M16,13C15.71,13 15.38,13.05 15.03,13.12C16.19,14.08 17,15.21 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13Z"/></svg></div></div><div class="metric-value" id="totalEmpCount">0</div><div class="metric-label">Total Employees</div></div>
+                <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:rgba(0,255,136,0.1);color:var(--success-green)"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:currentColor"><path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,16.5L18,9.5L16.59,8.09L11,13.67L7.91,10.59L6.5,12L11,16.5Z"/></svg></div></div><div class="metric-value" style="color:var(--success-green)" id="activeCount">0</div><div class="metric-label">Active Today</div></div>
+                <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:rgba(255,204,0,0.1);color:#ffcc00"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:currentColor"><path d="M19,3H14.82C14.4,1.84 13.3,1 12,1C10.7,1 9.6,1.84 9.18,3H5C3.9,3 3,3.9 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3M12,3A1,1 0 0,1 13,4A1,1 0 0,1 12,5A1,1 0 0,1 11,4A1,1 0 0,1 12,3"/></svg></div></div><div class="metric-value" style="color:#ffcc00" id="leaveCount">3</div><div class="metric-label">On Leave</div></div>
+                <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:rgba(188,19,254,0.1);color:var(--accent-purple)"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:currentColor"><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"/></svg></div></div><div class="metric-value" style="color:var(--accent-purple)">8.2h</div><div class="metric-label">Avg Hours/Day</div></div>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card"><div class="chart-title">Employee Growth</div><canvas id="growthChart" height="250"></canvas></div>
+                <div class="chart-card"><div class="chart-title">Department Distribution</div><canvas id="deptChart" height="250"></canvas></div>
+            </div>
+        </div>
+
+        <!-- TAB: Leaves -->
+        <div class="admin-panel" id="tab-leaves" style="display:none">
+            <h3 style="margin-bottom:1.5rem">Leave Requests</h3>
+            <div class="activity-list" id="leaveList"></div>
+        </div>
+
+        <!-- TAB: Notifications -->
+        <div class="admin-panel" id="tab-notifications" style="display:none">
+            <h3 style="margin-bottom:1.5rem">Send Notification</h3>
+            <div class="form-group"><label>To</label><select id="notifTo"><option value="all">All Employees</option></select></div>
+            <div class="form-group"><label>Subject</label><input type="text" id="notifSubject" placeholder="Notification subject..."></div>
+            <div class="form-group"><label>Message</label><textarea id="notifMsg" rows="4" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:12px;padding:1rem;color:white;outline:none;resize:vertical;font-family:inherit" placeholder="Type your message..."></textarea></div>
+            <button class="btn btn-primary" id="sendNotifBtn" style="max-width:200px">Send Notification</button>
+            <div id="notifSuccess" class="success-msg" style="text-align:center;margin-top:1rem">Notification sent successfully!</div>
+            <h3 style="margin:2rem 0 1rem">Sent History</h3>
+            <div class="activity-list" id="notifHistory"></div>
+        </div>
+
+        <!-- Add/Edit Employee Modal -->
+        <div class="cal-modal-overlay" id="empModal" style="display:none">
+            <div class="cal-modal" style="max-width:500px">
+                <div class="cal-modal-header"><h3 id="empModalTitle">Add Employee</h3><button class="cal-modal-close" id="closeEmpModal">✕</button></div>
+                <div class="cal-modal-body">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="mName" placeholder="John Doe"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="mEmail" placeholder="john@tejasspk.ai"></div>
+                    <div class="form-group"><label>Department</label>
+                        <select id="mDept"><option value="ai-ml">AI / Machine Learning</option><option value="web-development">Web Development</option><option value="ai-research">AI Research</option><option value="engineering">Software Engineering</option><option value="data-science">Data Science</option><option value="product">Product Management</option><option value="design">UI/UX Design</option></select>
+                    </div>
+                    <div class="form-group"><label>Role</label><select id="mRole"><option value="employee">Employee</option><option value="admin">Admin</option></select></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="mPass" placeholder="••••••••"></div>
+                </div>
+                <div class="cal-modal-footer"><button class="btn btn-primary" id="saveEmpBtn" style="max-width:200px">Save</button></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Auth check - admin only
+    const session = JSON.parse(localStorage.getItem('session') || sessionStorage.getItem('session') || 'null');
+    if (!session) { window.location.href = 'index.html'; return; }
+    if (session.role !== 'admin') { window.location.href = 'dashboard.html'; return; }
+    if (session.photo) document.getElementById('topProfilePhoto').innerHTML = `<img src="${session.photo}" alt="">`;
+
+    // Clock
+    const tick = () => { const n=new Date(); document.getElementById('currentTime').textContent=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); document.getElementById('currentDate').textContent=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); };
+    setInterval(tick,1000); tick();
+
+    // Tab switching
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-panel').forEach(p => p.style.display = 'none');
+            tab.classList.add('active');
+            const target = tab.dataset.tab;
+            document.getElementById('tab-' + target).style.display = 'block';
+            if (target === 'analytics') renderCharts();
+            if (target === 'attendance') populateEmpSelector();
+        });
+    });
+
+    // Populate Employee Selector
+    const populateEmpSelector = () => {
+        const selector = document.getElementById('empSelector');
+        const emps = getAllEmployees();
+        selector.innerHTML = '<option value="">Select Employee...</option>';
+        emps.forEach(e => {
+            selector.innerHTML += `<option value="${e.empId}">${e.fullName} (${e.empId})</option>`;
+        });
+    };
+
+    document.getElementById('empSelector').addEventListener('change', (e) => {
+        renderIndividualAttendance(e.target.value);
+    });
+
+    window.viewAttendance = (empId) => {
+        const tab = document.querySelector('[data-tab="attendance"]');
+        tab.click();
+        document.getElementById('empSelector').value = empId;
+        renderIndividualAttendance(empId);
+    };
+
+    // Render Individual Attendance
+    const renderIndividualAttendance = (empId) => {
+        const body = document.getElementById('adminAttendanceBody');
+        const label = document.getElementById('selectedEmpLabel');
+        if (!empId) {
+            body.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:3rem;color:var(--text-dim)">Please select an employee to view their records.</td></tr>';
+            label.textContent = 'Select an employee to manage attendance';
+            return;
+        }
+
+        const emps = getAllEmployees();
+        const emp = emps.find(e => e.empId === empId);
+        label.textContent = `Managing Attendance for: ${emp ? emp.fullName : empId}`;
+
+        const records = JSON.parse(localStorage.getItem(`attendance_${empId}`) || '[]');
+        if (records.length === 0) {
+            body.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:3rem;color:var(--text-dim)">No attendance records found for this employee.</td></tr>';
+            return;
+        }
+
+        body.innerHTML = '';
+        records.slice().reverse().forEach((r, idx) => {
+            const realIdx = records.length - 1 - idx;
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${r.date}</td>
+                <td>${r.checkIn ? new Date(r.checkIn).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '--'}</td>
+                <td>${r.checkOut ? new Date(r.checkOut).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '--'}</td>
+                <td>${r.totalHours || '--'}</td>
+                <td><span class="status-badge ${r.status === 'Present' ? 'status-present' : r.status === 'Absent' ? 'status-half' : 'status-late'}">${r.status}</span></td>
+                <td>
+                    <select class="cal-filter-input" style="width:120px;padding:4px;font-size:0.8rem" onchange="updateAttendanceStatus('${empId}', ${realIdx}, this.value)">
+                        <option value="Present" ${r.status === 'Present' ? 'selected' : ''}>Present</option>
+                        <option value="Absent" ${r.status === 'Absent' ? 'selected' : ''}>Absent</option>
+                        <option value="Leave" ${r.status === 'Leave' ? 'selected' : ''}>Leave</option>
+                        <option value="Late" ${r.status === 'Late' ? 'selected' : ''}>Late</option>
+                        <option value="Half Day" ${r.status === 'Half Day' ? 'selected' : ''}>Half Day</option>
+                    </select>
+                </td>
+            `;
+            body.appendChild(row);
+        });
+    };
+
+    window.updateAttendanceStatus = (empId, recordIdx, newStatus) => {
+        const key = `attendance_${empId}`;
+        const records = JSON.parse(localStorage.getItem(key) || '[]');
+        if (records[recordIdx]) {
+            records[recordIdx].status = newStatus;
+            localStorage.setItem(key, JSON.stringify(records));
+            renderIndividualAttendance(empId);
+        }
+    };
+
+    // Get all employees from localStorage
+    const getAllEmployees = () => {
+        const emps = [];
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key.startsWith('employee_')) {
+                emps.push(JSON.parse(localStorage.getItem(key)));
+            }
+        }
+        return emps;
+    };
+
+    let editingEmail = null;
+
+    // Render employee table
+    const renderEmployees = () => {
+        const emps = getAllEmployees();
+        const tbody = document.getElementById('empBody');
+        document.getElementById('totalEmpCount').textContent = emps.length;
+        document.getElementById('activeCount').textContent = Math.max(0, emps.length - 3);
+
+        // Populate notification dropdown
+        const notifTo = document.getElementById('notifTo');
+        notifTo.innerHTML = '<option value="all">All Employees</option>';
+        emps.forEach(e => notifTo.innerHTML += `<option value="${e.email}">${e.fullName}</option>`);
+
+        if (emps.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-dim);padding:2rem">No employees registered yet.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = '';
+        emps.forEach(e => {
+            const dept = {'ai-ml':'AI/ML','web-development':'Web Dev','ai-research':'AI Research','engineering':'Engineering','data-science':'Data Science','product':'Product','design':'Design'}[e.dept] || e.dept;
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td style="color:var(--accent-blue);font-weight:600">${e.empId}</td>
+                <td>${e.fullName}</td>
+                <td style="font-size:0.85rem">${e.email}</td>
+                <td><span class="status-badge status-present" style="background:rgba(188,19,254,0.1);color:var(--accent-purple);border-color:rgba(188,19,254,0.2)">${dept}</span></td>
+                <td>${e.role || 'Employee'}</td>
+                <td><button class="admin-action-btn" onclick="viewAttendance('${e.empId}')" title="View Attendance">📅</button></td>
+                <td><button class="admin-action-btn edit-btn" data-email="${e.email}">✏️</button><button class="admin-action-btn del-btn" data-email="${e.email}">🗑️</button></td>`;
+            tbody.appendChild(row);
+        });
+
+        // Edit buttons
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const emp = JSON.parse(localStorage.getItem('employee_' + btn.dataset.email));
+                if (!emp) return;
+                editingEmail = emp.email;
+                document.getElementById('empModalTitle').textContent = 'Edit Employee';
+                document.getElementById('mName').value = emp.fullName;
+                document.getElementById('mEmail').value = emp.email;
+                document.getElementById('mDept').value = emp.dept;
+                document.getElementById('mRole').value = emp.role || 'employee';
+                document.getElementById('mPass').value = '';
+                document.getElementById('empModal').style.display = 'flex';
+            });
+        });
+
+        // Delete buttons
+        document.querySelectorAll('.del-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (confirm('Remove this employee permanently?')) {
+                    localStorage.removeItem('employee_' + btn.dataset.email);
+                    renderEmployees();
+                }
+            });
+        });
+    };
+
+    // Add employee button
+    document.getElementById('addEmpBtn').addEventListener('click', () => {
+        editingEmail = null;
+        document.getElementById('empModalTitle').textContent = 'Add Employee';
+        document.getElementById('mName').value = '';
+        document.getElementById('mEmail').value = '';
+        document.getElementById('mPass').value = '';
+        document.getElementById('empModal').style.display = 'flex';
+    });
+
+    // Save employee
+    document.getElementById('saveEmpBtn').addEventListener('click', () => {
+        const name = document.getElementById('mName').value.trim();
+        const email = document.getElementById('mEmail').value.trim();
+        const dept = document.getElementById('mDept').value;
+        const role = document.getElementById('mRole').value;
+        const pass = document.getElementById('mPass').value;
+        if (!name || !email) { alert('Name and Email are required.'); return; }
+
+        if (editingEmail) {
+            // Edit existing
+            const emp = JSON.parse(localStorage.getItem('employee_' + editingEmail));
+            emp.fullName = name;
+            emp.dept = dept;
+            emp.role = role;
+            if (pass) emp.password = btoa(pass);
+            if (email !== editingEmail) {
+                localStorage.removeItem('employee_' + editingEmail);
+                emp.email = email;
+            }
+            localStorage.setItem('employee_' + emp.email, JSON.stringify(emp));
+        } else {
+            // Add new
+            const empId = 'TSPK-' + Math.floor(1000 + Math.random() * 9000);
+            const newEmp = { fullName: name, empId, email, dept, role, password: btoa(pass || 'default123'), phone: '', photo: null };
+            localStorage.setItem('employee_' + email, JSON.stringify(newEmp));
+        }
+        document.getElementById('empModal').style.display = 'none';
+        renderEmployees();
+    });
+
+    // Close modal
+    document.getElementById('closeEmpModal').addEventListener('click', () => document.getElementById('empModal').style.display = 'none');
+    document.getElementById('empModal').addEventListener('click', e => { if (e.target.id === 'empModal') e.target.style.display = 'none'; });
+
+    // --- Leave Management Logic ---
+    window.updateLeaveStatus = (id, newStatus) => {
+        const allLeaves = JSON.parse(localStorage.getItem('all_leave_requests') || '[]');
+        const idx = allLeaves.findIndex(l => l.id === id);
+        if (idx !== -1) {
+            allLeaves[idx].status = newStatus;
+            localStorage.setItem('all_leave_requests', JSON.stringify(allLeaves));
+            renderLeaves();
+        }
+    };
+
+    const renderLeaves = () => {
+        const leaves = JSON.parse(localStorage.getItem('all_leave_requests') || '[]');
+        const list = document.getElementById('leaveList');
+        if (!list) return;
+        
+        if (leaves.length === 0) {
+            list.innerHTML = '<p style="color:var(--text-dim);text-align:center;padding:2rem">No leave requests yet.</p>';
+            return;
+        }
+
+        list.innerHTML = '';
+        leaves.slice().reverse().forEach((l) => {
+            const item = document.createElement('div');
+            item.className = 'activity-item';
+            
+            let statusBadge = '';
+            if (l.status === 'Pending') {
+                statusBadge = `
+                    <div style="display:flex;gap:0.5rem">
+                        <button class="admin-action-btn" onclick="updateLeaveStatus('${l.id}', 'Approved')">✅</button>
+                        <button class="admin-action-btn" onclick="updateLeaveStatus('${l.id}', 'Rejected')">❌</button>
+                    </div>`;
+                item.style.borderLeftColor = '#ffcc00';
+            } else {
+                const color = l.status === 'Approved' ? 'var(--success-green)' : 'var(--error-red)';
+                const bg = l.status === 'Approved' ? 'rgba(0,255,136,0.1)' : 'rgba(255,62,62,0.1)';
+                statusBadge = `<span class="status-badge" style="background:${bg};color:${color}">${l.status}</span>`;
+                item.style.borderLeftColor = color;
+            }
+
+            item.innerHTML = `
+                <div class="activity-info" style="flex:1">
+                    <h4>${l.name} <span style="color:var(--text-dim);font-weight:400;font-size:0.8rem">(${l.dept})</span></h4>
+                    <p>${l.type}: ${l.from} to ${l.to}</p>
+                    <p style="font-size:0.85rem;color:var(--text-dim);margin-top:0.2rem">Reason: ${l.reason}</p>
+                </div>
+                ${statusBadge}`;
+            list.appendChild(item);
+        });
+    };
+
+    // Send notification
+    document.getElementById('sendNotifBtn').addEventListener('click', () => {
+        const subj = document.getElementById('notifSubject').value.trim();
+        const msg = document.getElementById('notifMsg').value.trim();
+        if (!subj || !msg) { alert('Subject and message are required.'); return; }
+        const notifs = JSON.parse(localStorage.getItem('admin_notifications') || '[]');
+        notifs.unshift({ to: document.getElementById('notifTo').value, subject: subj, message: msg, time: new Date().toISOString() });
+        localStorage.setItem('admin_notifications', JSON.stringify(notifs));
+        document.getElementById('notifSuccess').style.display = 'block';
+        document.getElementById('notifSubject').value = '';
+        document.getElementById('notifMsg').value = '';
+        setTimeout(() => document.getElementById('notifSuccess').style.display = 'none', 3000);
+        renderNotifHistory();
+    });
+
+    const renderNotifHistory = () => {
+        const notifs = JSON.parse(localStorage.getItem('admin_notifications') || '[]');
+        const list = document.getElementById('notifHistory');
+        if (notifs.length === 0) { list.innerHTML = '<p style="color:var(--text-dim);text-align:center;padding:2rem">No notifications sent yet.</p>'; return; }
+        list.innerHTML = '';
+        notifs.slice(0, 10).forEach(n => {
+            const item = document.createElement('div');
+            item.className = 'activity-item';
+            item.innerHTML = `<div class="activity-info"><h4>${n.subject}</h4><p>To: ${n.to} — ${n.message.substring(0, 60)}...</p></div><div style="margin-left:auto;font-size:0.8rem;color:var(--text-dim)">${new Date(n.time).toLocaleString()}</div>`;
+            list.appendChild(item);
+        });
+    };
+
+    // Charts
+    let chartsRendered = false;
+    const renderCharts = () => {
+        if (chartsRendered) return;
+        chartsRendered = true;
+        Chart.defaults.color = '#a0a0a0';
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+
+        const emps = getAllEmployees();
+        // Growth chart
+        const ctx1 = document.getElementById('growthChart').getContext('2d');
+        const g = ctx1.createLinearGradient(0,0,0,300);
+        g.addColorStop(0, 'rgba(0,242,255,0.4)'); g.addColorStop(1, 'rgba(0,242,255,0)');
+        new Chart(ctx1, { type:'line', data:{ labels:['Jan','Feb','Mar','Apr','May'], datasets:[{label:'Employees',data:[80,95,110,130,emps.length||145],borderColor:'#00f2ff',backgroundColor:g,fill:true,tension:0.4,borderWidth:2}] }, options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:{color:'rgba(255,255,255,0.05)'}},x:{grid:{display:false}}},plugins:{legend:{display:false}}} });
+
+        // Department chart
+        const deptCounts = {};
+        emps.forEach(e => { const d = e.dept || 'other'; deptCounts[d] = (deptCounts[d]||0) + 1; });
+        const labels = Object.keys(deptCounts).map(d => ({'ai-ml':'AI/ML','web-development':'Web Dev','ai-research':'AI Research','engineering':'Engineering','data-science':'Data Science','product':'Product','design':'Design'}[d]||d));
+        const ctx2 = document.getElementById('deptChart').getContext('2d');
+        new Chart(ctx2, { type:'doughnut', data:{ labels: labels.length ? labels : ['No Data'], datasets:[{data: Object.values(deptCounts).length ? Object.values(deptCounts) : [1], backgroundColor:['#00f2ff','#bc13fe','#00ff88','#ffcc00','#ff3e3e','#ff8c00','#6366f1'], borderWidth:0}] }, options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{position:'bottom'}}} });
+    };
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', e => { e.preventDefault(); localStorage.removeItem('session'); sessionStorage.removeItem('session'); window.location.href = 'index.html'; });
+
+    // Init
+    renderEmployees();
+    renderLeaves();
+    renderNotifHistory();
+});
+</script>
+</body>
+</html>
